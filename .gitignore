@@ -1,0 +1,58 @@
+# --- Виртуальное окружение ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Python кэши и байт-код ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-selfcheck.json
+
+# --- Кэш pytest и покрытие ---
+.pytest_cache/
+.cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Артефакты Allure (НЕ коммитим!) ---
+allure-results/
+
+# Если решишь хранить скомпилированный HTML, раскомментируй строку ниже:
+# allure-report/
+
+# --- Логи и временные файлы ---
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+
+# --- VS Code ---
+.vscode/
+*.code-workspace
+
+# --- ОС-специфичные файлы ---
+.DS_Store
+Thumbs.db
+
+# --- Секреты и локальные конфиги ---
+.env
+*.key
+secrets.json
+config/local_config.py
+
+# --- Сгенерированные сборки ---
+build/
+dist/
+*.egg-info
+
+# --- Прочие временные файлы ---
+*.bak
+*~
+*.swp
+*.swo
