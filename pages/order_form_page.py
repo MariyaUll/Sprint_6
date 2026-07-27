@@ -1,11 +1,9 @@
 from datetime import date
 import random
-
+import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
-import allure
 from pages.base_page import BasePage
 
 
@@ -170,17 +168,6 @@ class OrderFormPage(BasePage):
         assert "Заказ оформлен" in header.text, f"Не найден текст «Заказ оформлен», заголовок: {header.text}"
         return header
 
-    @allure.step("Получить номер заказа из модального окна")
-    def get_order_number(self) -> str | None:
-        try:
-            el = self.wait.until(
-                EC.visibility_of_element_located(self.TEXT_ORDER_NUMBER),
-                timeout=10
-            )
-            return el.text.strip()
-        except Exception:
-            return None
-
-    # Вспомогательный метод: просто ждёт, что элемент кликабелен — без проверки value
+    @allure.step("Дождаться кликабельности элемента")
     def wait_until_ready_for_input(self, locator):
         return self.wait.until(EC.element_to_be_clickable(locator))

@@ -19,12 +19,6 @@ pip-selfcheck.json
 coverage.xml
 htmlcov/
 
-# --- Артефакты Allure (НЕ коммитим!) ---
-allure-results/
-
-# Если решишь хранить скомпилированный HTML, раскомментируй строку ниже:
-# allure-report/
-
 # --- Логи и временные файлы ---
 logs/
 *.log

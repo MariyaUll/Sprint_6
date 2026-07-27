@@ -1,6 +1,5 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 from pages.base_page import BasePage
 import allure
@@ -46,19 +45,11 @@ class MainPage(BasePage):
             raise IndexError(f"Аккордеон имеет только {len(buttons)} пунктов, индекс {index} вне диапазона")
         return buttons[index]
 
-    # @allure.step("Получить текст вопроса по индексу: индекс={index}")
-    # def get_question_text_by_index(self, index):
-    #     btn = self.get_accordion_button_by_index(index)
-    #     return btn.text.strip()
-
     @allure.step("Скроллить к секции FAQ")
     def scroll_to_faq_section(self):
         faq_section_locator = (By.CSS_SELECTOR, ".Home_FAQ__3uVm4")
         el = self.find_element(faq_section_locator)
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center', inline: 'center'});",
-            el
-        )
+        self.scroll_into_view(el)
 
     @allure.step("Кликнуть по пункту аккордеона: индекс={index}")
     def click_accordion_item(self, index):
