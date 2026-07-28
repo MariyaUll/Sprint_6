@@ -1,14 +1,7 @@
 import pytest
 import allure
-from pages.main_page import MainPage
-from pages.order_form_page import OrderFormPage
 
 class TestOrderFlow:
-
-    @pytest.fixture(autouse=True)
-    def setup(self, driver):
-        self.main = MainPage(driver)
-        self.order = OrderFormPage(driver)
 
     @pytest.mark.parametrize(
         "name,surname,address,station,phone,comment,color,use_top_button",
@@ -25,6 +18,8 @@ class TestOrderFlow:
     @allure.title("Оформить заказ: {name} {surname}, станция {station}")
     def test_order_success_flow_fixed_values(
         self,
+        main_page,
+        order_form_page,
         name,
         surname,
         address,
@@ -35,33 +30,33 @@ class TestOrderFlow:
         use_top_button,
     ):
         with allure.step("1. Открыть главную и перейти к форме заказа"):
-            self.main.open_main()
+            main_page.open_main()
             if use_top_button:
-                self.main.click_element(self.main.ORDER_BUTTON_TOP)
+                main_page.click_element(main_page.ORDER_BUTTON_TOP)
             else:
-                self.main.click_element(self.main.ORDER_BUTTON_FINISH)
+                main_page.click_element(main_page.ORDER_BUTTON_FINISH)
 
         with allure.step("2. Дождаться загрузки формы и заполнить первую часть"):
-            self.order.wait_for_form_to_load()
-            self.order.fill_name(name)
-            self.order.fill_surname(surname)
-            self.order.fill_address(address)
-            self.order.select_station_by_text(station)
-            self.order.fill_phone(phone)
+            order_form_page.wait_for_form_to_load()
+            order_form_page.fill_name(name)
+            order_form_page.fill_surname(surname)
+            order_form_page.fill_address(address)
+            order_form_page.select_station_by_text(station)
+            order_form_page.fill_phone(phone)
 
         with allure.step("3. Отправить первую часть формы"):
-            self.order.click_next()
+            order_form_page.click_next()
 
         with allure.step("4. Заполнить вторую часть формы"):
-            self.order.select_color_bike(color)
-            self.order.fill_comment(comment)
-            self.order.set_rental_period()
-            self.order.set_delivery_date_today()
+            order_form_page.select_color_bike(color)
+            order_form_page.fill_comment(comment)
+            order_form_page.set_rental_period()
+            order_form_page.set_delivery_date_today()
 
         with allure.step("5. Отправить заказ и дождаться модального окна подтверждения"):
-            self.order.submit_order()
-            self.order.confirm_order_yes()
+            order_form_page.submit_order()
+            order_form_page.confirm_order_yes()
 
         with allure.step("6. Дождаться модального окна и проверить наличия текста «Заказ оформлен»"):
-            header = self.order.wait_for_success_modal_and_check_header()
+            header = order_form_page.wait_for_success_modal_and_check_header()
             assert "Заказ оформлен" in header.text, "Не найден текст «Заказ оформлен» в модальном окне"

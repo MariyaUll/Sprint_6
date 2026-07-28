@@ -1,6 +1,5 @@
 import pytest
 import allure
-from pages.main_page import MainPage
 
 ACCORDION_DATA = [
     (0, "Сутки — 400 рублей. Оплата курьеру — наличными или картой."),
@@ -26,14 +25,6 @@ IDS = [
 
 class TestAccordionFaq:
 
-    @pytest.fixture(autouse=True)
-    def setup(self, driver):
-        self.page = MainPage(driver)
-        with allure.step("Открыть главную страницу"):
-            self.page.open_main()
-        with allure.step("Скроллить к секции FAQ"):
-            self.page.scroll_to_faq_section()
-
     @allure.feature("FAQ")
     @allure.story("Проверка аккордеона FAQ")
     @pytest.mark.parametrize(
@@ -42,17 +33,14 @@ class TestAccordionFaq:
         ids=IDS
     )
     @allure.title("FAQ: открыть вопрос №{index} и проверить текст ответа")
-    def test_accordion_item_opens_and_shows_content(self, index, expected_answer):
-        with allure.step(f"Кликнуть по вопросу №{index}"):
-            self.page.click_accordion_item(index)
+    def test_accordion_item_opens_and_shows_content(self, main_page, index, expected_answer):
+        with allure.step("Скроллить к секции FAQ"):
+            main_page.scroll_to_faq_section()
 
-        with allure.step(f"Проверить, что панель вопроса №{index} открыта (атрибут hidden отсутствует)"):
-            assert self.page.is_accordion_panel_opened_by_hidden(index), (
-                f"Панель аккордеона для пункта №{index} не открылась"
-            )
+        with allure.step(f"Выполнить полную проверку аккордеона для пункта №{index}"):
+            is_ok = main_page.verify_accordion_full(index, expected_answer)
 
-        with allure.step(f"Получить и проверить текст ответа для пункта №{index}"):
-            actual_answer = self.page.get_answer_text_by_index(index)
-            assert actual_answer == expected_answer, (
-                f"Текст не совпадает: ожидалось '{expected_answer}', получено '{actual_answer}'"
-            )
+        assert is_ok, (
+            f"Проверка аккордеона №{index} не пройдена. "
+            f"Ожидался текст: '{expected_answer}'"
+        )

@@ -77,3 +77,14 @@ class MainPage(BasePage):
 
         text_el = panel.find_element(By.TAG_NAME, "p")
         return text_el.text.strip()
+
+    @allure.step("Полностью проверить аккордеон по индексу: открыть и сравнить текст. Ожидаемый текст: {expected_answer}")
+    def verify_accordion_full(self, index: int, expected_answer: str) -> bool:
+        # делаем клик
+        self.click_accordion_item(index)
+        # проверяем, что открылся
+        if not self.is_accordion_panel_opened_by_hidden(index):
+            return False
+        # получаем и сравниваем текст
+        actual_answer = self.get_answer_text_by_index(index)
+        return actual_answer == expected_answer

@@ -1,45 +1,32 @@
-import pytest
-from selenium.webdriver.support.wait import WebDriverWait
-from pages.base_page import BasePage
-from pages.main_page import MainPage
 import allure
 
 class TestHeaderNavigation:
 
-    @pytest.fixture(autouse=True)
-    def setup(self, driver):
-        self.driver = driver
-        self.base_page = BasePage(driver)
-        self.page = MainPage(driver)
-        self.wait = WebDriverWait(driver, 15)
-        with allure.step("Открыть главную страницу"):
-            self.page.open_main()
-
     @allure.feature("Навигация")
     @allure.story("Переход по логотипу Яндекса")
     @allure.title("Клик по логотипу Яндекса открывает dzen.ru")
-    def test_click_yandex_logo_opens_yandex(self):
+    def test_click_yandex_logo_opens_yandex(self, main_page, base_page):
         with allure.step("Кликнуть по логотипу Яндекса"):
-            self.page.click_element(self.page.LOGO_YANDEX)
+            main_page.click_element(main_page.LOGO_YANDEX)
 
         with allure.step("Дождаться появления второй вкладки и переключиться на неё"):
-            self.wait.until(lambda d: len(d.window_handles) > 1)
-            self.base_page.switch_to_window()
+            main_page.wait.until(lambda d: len(d.window_handles) > 1)
+            base_page.switch_to_window()
 
         with allure.step("Проверить, что URL содержит dzen.ru"):
-            self.wait.until(lambda d: "dzen.ru" in d.current_url)
-            assert "dzen.ru" in self.base_page.current_url(), "Логотип Яндекса не ведёт на dzen.ru"
+            main_page.wait.until(lambda d: "dzen.ru" in d.current_url)
+            assert "dzen.ru" in base_page.current_url(), "Логотип Яндекса не ведёт на dzen.ru"
 
     @allure.feature("Навигация")
     @allure.story("Переход по логотипу Самоката")
     @allure.title("Клик по логотипу Самоката возвращает на главную")
-    def test_click_scooter_logo_returns_to_main(self):
+    def test_click_scooter_logo_returns_to_main(self, main_page, base_page):
         with allure.step("Кликнуть по верхней кнопке «Заказать», чтобы уйти с главной"):
-            self.page.click_element(self.page.ORDER_BUTTON_TOP)
+            main_page.click_element(main_page.ORDER_BUTTON_TOP)
 
         with allure.step("Кликнуть по логотипу Самоката, чтобы вернуться на главную"):
-            self.page.click_element(self.page.LOGO_SCOOTER)
+            main_page.click_element(main_page.LOGO_SCOOTER)
 
         with allure.step("Дождаться возвращения на главную страницу"):
-            self.wait.until(lambda d: self.page.BASE_URL in d.current_url)
-            assert self.base_page.current_url().endswith("/"), "Логотип Самоката не возвращает на главную"
+            main_page.wait.until(lambda d: main_page.BASE_URL in d.current_url)
+            assert base_page.current_url().endswith("/"), "Логотип Самоката не возвращает на главную"
